@@ -6,7 +6,7 @@
     owner: "{{ libvirt_vm_log_owner }}"
     group: "{{ libvirt_vm_log_owner }}"
     recurse: true
-    mode: 0770
+    mode: "0770"
   when: console_log_enabled | bool
   become: "{{ libvirt_vm_sudo }}"
 
@@ -24,6 +24,7 @@
 
 - name: Ensure the VM is defined
   community.libvirt.virt:
+    name: "{{ vm.name }}"
     command: define
     xml: "{{ lookup('template', vm.xml_file | default('vm.xml.j2')) }}"
     uri: "{{ libvirt_vm_uri | default(omit, true) }}"
