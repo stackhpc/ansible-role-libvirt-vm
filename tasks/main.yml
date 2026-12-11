@@ -51,6 +51,7 @@
     machine_default: "{{ 'virt' if libvirt_vm_arch == 'aarch64' else (none if libvirt_vm_engine == 'kvm' else 'pc') }}"
     machine: "{{ vm.machine | default(machine_default, true) }}"
     cpu_mode: "{{ vm.cpu_mode | default(libvirt_cpu_mode_default) }}"
+    cpu_model: "{{ vm.cpu_model | default('') }}"
     volumes: "{{ vm.volumes | default([], true) }}"
     interfaces: "{{ vm.interfaces | default([], true) }}"
     usb_devices: "{{ vm.usb_devices | default([], false) }}"

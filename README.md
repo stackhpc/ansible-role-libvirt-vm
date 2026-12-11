@@ -89,6 +89,9 @@ Role Variables
       `host-model` for other architectures. Can be set to none to not configure
       a cpu mode.
 
+    - `cpu_model`: Virtual machine CPU model (e.g. `cortex-a57`, `Nehalem`).
+      Only used when `cpu_mode` is `custom`.
+
     - `clock_offset`: Overrides default set in `libvirt_vm_clock_offset`
 
     - `enable_vnc`: If true enables VNC listening on localhost for use with

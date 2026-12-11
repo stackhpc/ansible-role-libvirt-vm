@@ -40,7 +40,7 @@
   </features>
   {% if cpu_mode %}
   <cpu mode='{{ cpu_mode }}'>
-    <model fallback='allow'/>
+    <model fallback='allow'{% if cpu_mode == 'custom' and cpu_model %}>{{ cpu_model }}</model>{% else %}/>{% endif %}
   </cpu>
   {% endif %}
   <devices>
